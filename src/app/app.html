@@ -1,0 +1,218 @@
+<div class="container text-center p-3">
+  <h1 class="mb-4">Óptica Bootstrap</h1>
+
+  <form [formGroup]="opticaForm" (ngSubmit)="onSubmit()">
+    <!-- Nombre -->
+    <div class="row mb-3 align-items-center">
+      <div class="col-2">
+        <label for="nombre" class="form-label">Nombre</label>
+      </div>
+      <div class="col">
+        <input type="text" class="form-control" [class.is-invalid]="hasError('nombre')"
+          [class.is-valid]="isValid('nombre')" id="nombre" formControlName="nombre" placeholder="Escriba su nombre" />
+        <div class="invalid-feedback" *ngIf="hasError('nombre')">
+          <span *ngIf="f['nombre'].errors?.['required']">El nombre es obligatorio.</span>
+          <span *ngIf="f['nombre'].errors?.['validarString']">El nombre debe tener entre 2 y 100 caracteres.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="row mb-3 align-items-center">
+      <div class="col-2">
+        <label for="email" class="form-label">Email</label>
+      </div>
+      <div class="col">
+        <input type="email" class="form-control" [class.is-invalid]="hasError('email')"
+          [class.is-valid]="isValid('email')" id="email" formControlName="email" placeholder="Escriba su email" />
+        <div class="invalid-feedback" *ngIf="hasError('email')">
+          <span *ngIf="f['email'].errors?.['required']">El email es obligatorio.</span>
+          <span *ngIf="f['email'].errors?.['validarEmail']">Introduce un email válido.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Teléfono -->
+    <div class="row mb-3 align-items-center">
+      <div class="col-2">
+        <label for="telefono" class="form-label">Teléfono</label>
+      </div>
+      <div class="col">
+        <input type="text" class="form-control" [class.is-invalid]="hasError('telefono')"
+          [class.is-valid]="isValid('telefono')" id="telefono" formControlName="telefono"
+          placeholder="Escriba su teléfono" />
+        <div class="invalid-feedback" *ngIf="hasError('telefono')">
+          <span *ngIf="f['telefono'].errors?.['required']">El teléfono es obligatorio.</span>
+          <span *ngIf="f['telefono'].errors?.['validarTelefono']">Introduce un teléfono válido (9 dígitos, empezando por
+            6, 7 o 9).</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CP y Provincia -->
+    <div class="row mb-3 align-items-center">
+      <div class="col-2">
+        <label for="cp" class="form-label">CP</label>
+      </div>
+      <div class="col">
+        <input type="text" class="form-control" [class.is-invalid]="hasError('cp')" [class.is-valid]="isValid('cp')"
+          id="cp" formControlName="cp" placeholder="00000" />
+        <div class="invalid-feedback" *ngIf="hasError('cp')">
+          <span *ngIf="f['cp'].errors?.['required']">El código postal es obligatorio.</span>
+          <span *ngIf="f['cp'].errors?.['validarCP']">Introduce un código postal válido (5 dígitos, 01-52).</span>
+        </div>
+      </div>
+      <div class="col-2">
+        <label for="provincia" class="form-label">Provincia</label>
+      </div>
+      <div class="col">
+        <input type="text" class="form-control" id="provincia" formControlName="provincia" readonly />
+      </div>
+    </div>
+
+    <!-- Producto (Gafas / Lentillas) -->
+    <div class="row mb-3 align-items-center">
+      <div class="col-2">
+        <label class="form-label">Producto</label>
+      </div>
+      <div class="col d-flex justify-content-start gap-4">
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="radio1" formControlName="producto" value="Lentillas" />
+          <label class="form-check-label" for="radio1">Lentillas</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="radio2" formControlName="producto" value="Gafas" />
+          <label class="form-check-label" for="radio2">Gafas</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dolencias -->
+    <div class="row mb-3 align-items-center">
+      <div class="col-2">
+        <label for="dolencias" class="form-label">Dolencias</label>
+      </div>
+      <div class="col">
+        <select class="form-select" [class.is-invalid]="hasError('dolencias')" [class.is-valid]="isValid('dolencias')"
+          id="dolencias" formControlName="dolencias" multiple>
+          <option *ngFor="let dolencia of dolenciasOpciones" [value]="dolencia">
+            {{ dolencia }}
+          </option>
+        </select>
+        <div class="invalid-feedback" *ngIf="hasError('dolencias')">
+          Selecciona al menos una dolencia.
+        </div>
+      </div>
+    </div>
+
+    <!-- Fecha -->
+    <div class="row mb-3 align-items-center">
+      <div class="col-2">
+        <label for="fecha" class="form-label">Fecha deseada</label>
+      </div>
+      <div class="col">
+        <input type="date" class="form-control" [class.is-invalid]="hasError('fecha')"
+          [class.is-valid]="isValid('fecha')" id="fecha" formControlName="fecha" />
+        <div class="invalid-feedback" *ngIf="hasError('fecha')">
+          <span *ngIf="f['fecha'].errors?.['required']">La fecha es obligatoria.</span>
+          <span *ngIf="f['fecha'].errors?.['validarFecha']">Introduce una fecha válida (no puede ser futura).</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comentarios -->
+    <div class="row mb-3">
+      <div class="col-2">
+        <label for="comentarios" class="form-label">Comentarios</label>
+      </div>
+      <div class="col">
+        <textarea class="form-control" id="comentarios" formControlName="comentarios" maxlength="250" rows="4"
+          placeholder="Escriba sus comentarios (máx. 250 caracteres)"></textarea>
+      </div>
+    </div>
+
+    <!-- Aceptar condiciones -->
+    <div class="row mb-3 justify-content-center">
+      <div class="col-auto">
+        <div class="form-check d-flex align-items-center gap-1">
+          <input class="form-check-input m-0" type="checkbox" id="aceptar" formControlName="aceptar" />
+          <label class="form-check-label m-0" for="aceptar">
+            Acepto las
+            <a href="#" data-bs-toggle="modal" data-bs-target="#modalCondiciones"
+              (click)="$event.preventDefault()">condiciones</a>
+          </label>
+        </div>
+        <div class="text-danger small" *ngIf="hasError('aceptar')">
+          Debes aceptar las condiciones para continuar.
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón de enviar -->
+    <div class="row">
+      <div class="col">
+        <button type="submit" class="btn btn-primary mt-3" [disabled]="!opticaForm.get('aceptar')?.value">
+          Enviar
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <!-- Modal de condiciones -->
+  <div class="modal fade" id="modalCondiciones" tabindex="-1" aria-labelledby="modalCondicionesLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalCondicionesLabel">
+            Condiciones
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p>
+            Texto de las condiciones de uso, privacidad, tratamiento de
+            datos y demás cuestiones de la óptica.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal con el contenido enviado en el formulario -->
+  <div class="modal fade" [class.show]="mostrarModalFinal" [style.display]="mostrarModalFinal ? 'block' : 'none'"
+    id="modalFinal" tabindex="-1" aria-labelledby="modalFinalLabel" [attr.aria-hidden]="!mostrarModalFinal">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalFinalLabel">Datos enviados</h5>
+          <button type="button" class="btn-close" (click)="cerrarModal()" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body" *ngIf="mostrarModalFinal">
+          <p><strong>Nombre:</strong> {{ datosFormulario.nombre }}</p>
+          <p><strong>Email:</strong> {{ datosFormulario.email }}</p>
+          <p><strong>Teléfono:</strong> {{ datosFormulario.telefono }}</p>
+          <p><strong>CP:</strong> {{ datosFormulario.cp }}</p>
+          <p><strong>Provincia:</strong> {{ datosFormulario.provincia }}</p>
+          <p><strong>Producto:</strong> {{ datosFormulario.producto }}</p>
+          <p><strong>Dolencias:</strong> {{ datosFormulario.dolencias.join(', ') || 'Ninguna' }}</p>
+          <p><strong>Fecha deseada:</strong> {{ datosFormulario.fecha }}</p>
+          <p><strong>Comentarios:</strong> {{ datosFormulario.comentarios || 'Ninguno' }}</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="cerrarModal()">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backdrop del modal -->
+  <div class="modal-backdrop fade" [class.show]="mostrarModalFinal" *ngIf="mostrarModalFinal"></div>
+</div>

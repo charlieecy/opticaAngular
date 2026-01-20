@@ -1,0 +1,47 @@
+/* Estilos para el modal manual */
+.modal.show {
+    display: block !important;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Estilos generales */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: #333;
+    font-weight: 600;
+}
+
+/* Mensajes de error personalizados */
+.invalid-feedback {
+    display: block;
+    text-align: left;
+}
+
+.text-danger {
+    color: #dc3545;
+}
+
+/* Mejoras visuales para el formulario */
+.form-label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Botón deshabilitado */
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
